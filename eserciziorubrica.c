@@ -74,3 +74,74 @@ void aggiungiContatto(Contatto rubrica[], int *n) {     //gli passo n come punta
 }
 
 
+// Visualizza tutti i contatti memorizzati
+void visualizzaContatti(Contatto rubrica[], int n) {
+    if (n == 0) { // Caso: nessun contatto inserito
+        printf("Rubrica vuota.\n");
+        return;
+    }
+
+    printf("\n--- Elenco contatti ---\n");
+    // Stampa ogni contatto con indice progressivo
+    for (int i = 0; i < n; i++) {
+        printf("%d) %s %s - %s\n", i + 1,
+               rubrica[i].nome,
+               rubrica[i].cognome,
+               rubrica[i].telefono);
+    }
+}
+
+// Cerca un contatto per cognome
+void cercaContatto(Contatto rubrica[], int n) {
+    char cognome[30];
+    int trovato = 0; // Flag per sapere se almeno un contatto è stato trovato
+
+    printf("Inserisci cognome da cercare: ");
+    scanf("%s", cognome);
+
+    // Ciclo di ricerca
+    for (int i = 0; i < n; i++) {
+        if (strcmp(rubrica[i].cognome, cognome) == 0) {
+            // Se il cognome corrisponde, stampa i dati del contatto
+            printf("Contatto: %s %s - %s\n",
+                   rubrica[i].nome,
+                   rubrica[i].cognome,
+                   rubrica[i].telefono);
+            trovato = 1;
+        }
+    }
+
+    if (!trovato) { // Nessun contatto con quel cognome
+        printf("Nessun contatto trovato.\n");
+    }
+}
+
+// Elimina un contatto cercandolo per cognome
+void eliminaContatto(Contatto rubrica[], int *n) {
+    char cognome[30];
+    int indice = -1; // Indice del contatto da eliminare (-1 = non trovato)
+
+    printf("Inserisci cognome da eliminare: ");
+    scanf("%s", cognome);
+
+    // Cerca il contatto con quel cognome
+    for (int i = 0; i < *n; i++) {
+        if (strcmp(rubrica[i].cognome, cognome) == 0) {  //uso le funz del string.h e se dal strcmp esce 0 sono uguali tra loro
+            indice = i;
+            break; // Si ferma al primo trovato
+        }
+    }
+
+    if (indice == -1) { // Se non esiste un contatto con quel cognome
+        printf("Contatto non trovato.\n");
+        return;
+    }
+
+    // Sposta indietro i contatti successivi per riempire il "buco"
+    for (int i = indice; i < *n - 1; i++) {
+        rubrica[i] = rubrica[i + 1];
+    }
+
+    (*n)--; // Diminuisce il numero totale di contatti
+    printf("Contatto eliminato.\n");
+}
